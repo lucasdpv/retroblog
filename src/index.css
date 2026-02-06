@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=VT323&display=swap');
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-pixel: "VT323", monospace;
+  --font-modern: "Inter", sans-serif;
+
+  --color-snes-purple: #60469b;
+  --color-snes-purple-light: #8A70D6;
+  --color-snes-usa-purple: #513B82;
+  --color-snes-border: rgba(96, 70, 155, 0.15);
+  --color-snes-border-dark: rgba(138, 112, 214, 0.4);
+  --color-snes-dark-bg: #2d1b4e;
+  --color-snes-dark-card: #1a1a2e;
+  --color-snes-light-bg: #f5f3f7;
+  --color-snes-light-card: #ffffff;
+  --color-snes-gray: #4a4a4a;
+
+  /* SNES Controller Colors */
+  --color-snes-red: #E60012;
+  --color-snes-yellow: #F6D200;
+  --color-snes-blue: #0079C1;
+  --color-snes-green: #00994D;
+
+  --shadow-soft: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+  --shadow-card: 4px 4px 0px 0px rgba(0, 0, 0, 0.1);
+  --shadow-card-hover: 6px 6px 0px 0px rgba(96, 70, 155, 0.25);
+  --shadow-pop: 3px 3px 0px 0px rgba(0,0,0,1);
+}
+
+@layer base {
+  body {
+    @apply font-modern transition-colors duration-500;
+  }
+
+  html {
+    @apply antialiased;
+  }
+}
+
+@layer utilities {
+  .header-blur {
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  .font-pixel {
+    font-family: "VT323", monospace;
+  }
+
+  @keyframes infinite-scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .animate-ticker {
+    animation: infinite-scroll 40s linear infinite;
+    width: fit-content;
+  }
+
+  /* Scrollbar Hide */
+  .no-scrollbar::-webkit-scrollbar {
+      display: none;
+  }
+  .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+  }
+}
+
+@layer components {
+
+  /* === CARDS === */
+  .snes-card,
+  .card-post {
+    @apply bg-snes-light-card border-2 border-black transition-all duration-200;
+    box-shadow: var(--shadow-card);
+  }
+
+  .dark .snes-card,
+  .dark .card-post {
+    @apply bg-snes-dark-card border-snes-border-dark border;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .snes-card:hover,
+  .card-post:hover {
+    @apply -translate-y-1 border-black;
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .dark .snes-card:hover,
+  .dark .card-post:hover {
+    box-shadow: 0 20px 45px -10px rgba(138, 112, 214, 0.4);
+  }
+
+  /* Card específico para posts na lista */
+  .card-post {
+    @apply cursor-pointer rounded-xl overflow-hidden flex flex-col;
+  }
+
+  /* ... buttons omitted for brevity if unchanged, but keeping context ... */
+
+  /* === BADGES === */
+  .badge-category,
+  .badge-hero {
+    @apply inline-block px-3 py-1 text-white text-[10px] md:text-xs font-bold uppercase tracking-widest rounded-md border-2 border-black;
+    box-shadow: var(--shadow-pop);
+  }
+  
+  /* Category Colors */
+  .badge-category.red { @apply bg-snes-red; }
+  .badge-category.yellow { @apply bg-snes-yellow text-black; }
+  .badge-category.blue { @apply bg-snes-blue; }
+  .badge-category.green { @apply bg-snes-green; }
+  .badge-category.purple { @apply bg-snes-purple; }
+
+  .badge-hero {
+    @apply bg-snes-usa-purple border-white/20 shadow-lg backdrop-blur-md;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+  }
+
+  /* === LAYOUT === */
+  .nav-menu {
+    @apply hidden lg:flex items-center space-x-12 text-sm font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400;
+  }
+
+  .comment-item {
+    @apply border-l-2 border-snes-purple/10 pl-4;
+  }
+
+  .link-expand {
+    @apply mt-auto text-snes-purple dark:text-snes-purple-light text-[10px] font-bold uppercase tracking-widest flex items-center hover:underline;
+  }
+
+  /* === STRUCTURE & LAYOUT === */
+  .app-container {
+    @apply min-h-screen bg-snes-light-bg dark:bg-snes-dark-bg text-gray-900 dark:text-gray-100 transition-colors duration-500 flex flex-col antialiased;
+  }
+
+  .main-content {
+    @apply grow;
+  }
+
+  .container-page {
+    @apply container mx-auto px-4 py-20 text-center;
+    animation: fadeIn 0.7s ease-in;
+  }
+
+  .footer-container {
+    @apply py-12 border-t border-snes-purple/10 text-center bg-white/50 dark:bg-[#121214]/50 backdrop-blur-sm;
+  }
+
+  .footer-text {
+    @apply text-[9px] font-bold text-gray-400 uppercase tracking-widest mt-2;
+  }
+
+  .card-image-container {
+    @apply h-48 overflow-hidden relative;
+  }
+
+  .card-img {
+    @apply w-full h-full object-cover group-hover:scale-105 transition-transform duration-500;
+  }
+
+  .card-badge-pos {
+    @apply absolute top-4 left-4;
+  }
+
+  .card-content {
+    @apply p-6 flex flex-col flex-grow;
+  }
+
+  .meta-row {
+    @apply flex justify-between items-center mb-3 text-gray-500 dark:text-gray-400;
+  }
+
+  .likes-count {
+    @apply flex items-center space-x-1 text-gray-500 dark:text-gray-400;
+  }
+
+  .page-anim {
+    animation: fadeIn 0.7s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* === HERO CAROUSEL === */
+  .hero-container {
+    @apply relative mb-16;
+  }
+
+  .hero-card {
+    @apply relative h-[500px] md:h-[600px] rounded-[2.5rem] overflow-hidden shadow-2xl;
+  }
+
+  .hero-slide {
+    @apply absolute inset-0 transition-all duration-700 ease-in-out;
+  }
+
+  .hero-overlay {
+    @apply absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent flex flex-col justify-end p-8 md:p-16;
+  }
+
+  .hero-indicators {
+    @apply absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center space-x-2;
+  }
+
+  /* === POST LIST === */
+  .post-list-header {
+    @apply flex flex-col md:flex-row justify-between items-start md:items-center mb-8 space-y-4 md:space-y-0;
+  }
+
+  .search-wrapper {
+    @apply relative w-full md:w-80;
+  }
+
+  .search-icon {
+    @apply absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none;
+  }
+
+  .post-grid {
+    @apply grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8;
+  }
+
+  /* === POST DETAIL === */
+  .post-detail-container {
+    @apply container mx-auto px-4 md:px-6 pb-16 max-w-4xl;
+    animation: fadeIn 0.7s ease-in;
+  }
+
+  .post-detail-inner {
+    @apply space-y-8;
+  }
+
+  .btn-back {
+    @apply text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 hover:text-snes-purple dark:hover:text-snes-purple-light transition-colors flex items-center mb-6;
+  }
+
+  .detail-image-card {
+    @apply rounded-[2.5rem] overflow-hidden shadow-2xl;
+  }
+
+  .detail-content-card {
+    @apply bg-snes-light-card border border-snes-border rounded-[2.5rem] p-8 md:p-12 space-y-8 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .dark .detail-content-card {
+    @apply bg-snes-dark-card border-snes-border-dark;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .detail-footer {
+    @apply pt-6 border-t border-snes-purple/10 flex items-center space-x-4;
+  }
+
+  /* === COMMENTS === */
+  .comment-card {
+    @apply bg-snes-light-card border border-snes-border rounded-[2.5rem] p-8 md:p-12 space-y-6 transition-all duration-300;
+    box-shadow: var(--shadow-card);
+  }
+
+  .dark .comment-card {
+    @apply bg-snes-dark-card border-snes-border-dark;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
+  }
+
+  .comment-title {
+    @apply text-xl font-pixel uppercase text-snes-purple dark:text-snes-purple-light flex items-center mb-6;
+  }
+
+  .comment-input-row {
+    @apply flex items-center space-x-3 pb-6 border-b border-snes-purple/10;
+  }
+
+  .comment-list {
+    @apply space-y-4;
+  }
+
+  .comment-user-info {
+    @apply text-[10px] font-bold uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-2;
+  }
+
+  .comment-text-body {
+    @apply text-sm text-gray-700 dark:text-gray-300;
+  }
+
+  /* === HEADER === */
+  .header-fixed {
+    @apply fixed top-0 inset-x-0 z-50;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .header-inner {
+    @apply container mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between;
+  }
+
+  .brand-link {
+    @apply flex items-center space-x-3 cursor-pointer;
+  }
+
+  .brand-text {
+    @apply font-pixel text-2xl uppercase italic font-bold text-gray-900 dark:text-white;
+  }
+
+  .header-actions {
+    @apply flex items-center space-x-2;
+  }
+
+  .btn-mobile-menu {
+    @apply lg:hidden p-2 text-gray-400 hover:text-snes-purple transition-colors;
+  }
+
+  /* === OVERLAYS & MODALS === */
+  .overlay-backdrop {
+    @apply fixed inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300;
+  }
+
+  .modal-snes {
+    @apply relative w-full bg-snes-dark-card border-2 border-white/10 rounded-3xl shadow-2xl p-8 animate-in zoom-in-95 duration-300;
+  }
+
+  /* === FORMS & INPUTS === */
+  .input-snes {
+    @apply w-full bg-black/20 border-2 border-transparent focus:border-snes-purple rounded-xl px-4 py-3 text-white placeholder:text-gray-600 outline-none transition-all font-bold;
+  }
+  
+  .input-snes-dark {
+    @apply w-full bg-black/20 border-2 border-white/10 focus:border-snes-purple rounded-xl px-4 py-3 text-white placeholder:text-gray-600 outline-none transition-all font-bold text-sm;
+  }
+
+  .label-snes {
+    @apply text-xs font-bold uppercase tracking-widest text-snes-purple-light flex items-center;
+  }
+
+  /* === LIST ITEMS === */
+  .list-item-snes {
+    @apply flex items-center justify-between bg-black/20 p-3 rounded-lg hover:bg-black/30 transition-colors;
+  }
+
+  /* === BLOCK EDITOR === */
+  .block-card {
+    @apply relative bg-black/20 border border-white/5 rounded-2xl p-4 transition-all hover:border-white/20;
+  }
+
+  .btn-block-action {
+    @apply text-xs bg-white/5 hover:bg-white/10 px-3 py-2 rounded-lg text-white flex items-center gap-1 transition-colors;
+  }
+}
